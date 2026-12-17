@@ -1,0 +1,45 @@
+{
+  "ht-2328-wire": {
+    "label": "Hung Ta HT-2328 / BP / BI console catalogue",
+    "url": "https://www.hungta.com.tw/pdf/paper.pdf#page=2",
+    "rows": [
+      ["Load-cell options", "0.1, 0.2, 0.5, 1 or 2 kN"],
+      ["Standard force accuracy", "Better than +/-1% from 2% to 100% of load-cell full scale"],
+      ["HT-2328 force display resolution", "1/2,000 or 1/20,000, depending on interface option"],
+      ["BP / BI force display resolution", "1/20,000 with HT-2010 indicator"]
+    ]
+  },
+  "ht-8116": {
+    "label": "Hung Ta HT-8116 published catalogue",
+    "url": "https://www.hungta.com.tw/pdf/paper.pdf#page=4",
+    "rows": [
+      ["Capacity options", "20, 50, 100 or 200 kgf"],
+      ["Test speed options", "10-80 mm/min or 5-40 mm/min"]
+    ]
+  },
+  "ht-8506": {
+    "label": "Hung Ta HT-8506 published catalogue",
+    "url": "https://www.hungtathai.com/pdf/paper.pdf#page=5",
+    "rows": [
+      ["Published capacity options", "2,000 or 5,000 kgf"],
+      ["Published indication resolution", "1/20,000"],
+      ["Accuracy", "Within +/-1%"],
+      ["Compression speed", "13 mm/min; adjustable range 5-100 mm/min"],
+      ["Compression area, A / B / C", "1,000 x 1,000 x 1,000 / 1,500 x 1,500 x 1,500 / 2,000 x 2,000 x 2,000 mm"],
+      ["Frame dimensions (W x D x H), A", "1,860 x 1,000 x 2,030 mm"],
+      ["Mass, A", "480 kg"],
+      ["Electrical supply, A", "Three-phase 220 V, 50/60 Hz; transformer option for 380 V"]
+    ]
+  },
+  "ht-8041b": {
+    "label": "Hung Ta HT-8041B published catalogue",
+    "url": "https://www.hungta.com/pdf/polymer.pdf#page=30",
+    "rows": [
+      ["Nominal pendulum energy options", "0.15, 0.3, 0.5, 1.0, 1.5 or 5 kgf.m"],
+      ["Striker edge radius", "0.8 mm (0.15-1.5 kgf.m); 1 mm (5 kgf.m)"],
+      ["Striker edge angle", "75 degrees"],
+      ["Approximate lift angle", "150 degrees (0.15-1.5 kgf.m); 90 degrees (5 kgf.m)"],
+      ["Approximate impact speed", "3.35, 3.4 or 3.8 m/s, depending on pendulum option"]
+    ]
+  }
+}

@@ -397,7 +397,7 @@ export const products: Product[] = [
     image: "product-images/armstrong/armstrong-zl-9001a.webp",
     description: "The ARMSTRONG ZL-9001A is a computer-controlled carton compression testing machine for assessing the load-bearing ability of corrugated cartons and packaging containers. The supplied documentation specifies an 800 x 800 x 800 mm compression space, a 1000 kgf load cell and TM2101 control software. The load cell capacity is not the machine's permitted operating load.",
     specs: [
-      { label: "Capacity", value: "1000 kgf load cell (approximately 9.81 kN); operating limit confirmed in quotation" },
+      { label: "Load Cell Capacity", value: "1000 kgf (approximately 9.81 kN); not the machine operating limit" },
       { label: "Compression space", value: "800 x 800 x 800 mm" },
       { label: "Control", value: "Computer control with TM2101 software" },
       { label: "Drive System", value: "Servo motor with twin ball screws" },
@@ -416,7 +416,7 @@ export const products: Product[] = [
     category: "utm",
     categoryLabel: "Universal Testing Machine",
     image: "product-images/armstrong/armstrong-dz-104.webp",
-    description: "The ARMSTRONG DZ-104 is a servo-driven dual-column tensile testing machine supplied and supported by Hung Ta Instrument. The TS7003L touchscreen displays force and displacement, captures peak readings and supports printing test results. Confirm the supplied grips, test methods and force range in your quotation.",
+    description: "The ARMSTRONG DZ-104 is a servo-driven dual-column tensile testing machine supplied and supported by Hung Ta Instrument. The TS7003L touchscreen displays force and displacement, captures peak readings and supports printing test results.",
     specs: [
       { label: "Capacity", value: "2,000 kgf (approximately 19.61 kN)" },
       { label: "Control", value: "TS7003L touchscreen measurement and control system" },
@@ -1523,7 +1523,7 @@ export const products: Product[] = [
     brand: "Armstrong",
     image: "product-images/armstrong-yew-3000e.png",
     catalogueUrl: "catalogues/products/armstrong-yew-3000e.pdf",
-    description: "Armstrong YEW-3000E computer-controlled compression testing machine with 3,000 kN capacity. Share your specimen dimensions, test method and laboratory requirements so Hung Ta can review the suitable configuration before quotation.",
+    description: "Armstrong YEW-3000E computer-controlled compression testing machine with 3,000 kN capacity.",
     specs: [
       { label: "Capacity", value: "3,000 kN" },
       { label: "Control", value: "Computer controlled" },
