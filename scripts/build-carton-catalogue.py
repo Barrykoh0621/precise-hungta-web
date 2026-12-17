@@ -16,6 +16,8 @@ assert len(tests) == 10 and all(len(test[3]) >= 10 for test in tests)
 slug = "carton-testing-equipment-malaysia"
 filename = "hung-ta-carton-testing-catalogue.pdf"
 logo = public / "catalogues/brand/hungta-logo.png"
+image_dir = public / slug / "images"
+image_note = "AI-generated illustration; not a photo of an actual supplied model."
 pdf = canvas.Canvas(str(public / "catalogues" / filename), pagesize=A4)
 pdf.setTitle("Carton and Corrugated Packaging Testing | Hung Ta Instrument")
 pdf.setAuthor("Hung Ta Instrument")
@@ -77,6 +79,12 @@ for i, (name, specimen, purpose, details) in enumerate(tests, 1):
             y = para(f"<b>{j:02d}.</b> {escape(item)}", y - 29, 13, 20)
         if part == 1:
             para("<b>For an enquiry:</b> Share a sample photo, sample dimensions and your test requirement or customer specification.", y - 35, 11, 17, muted)
+        else:
+            image_height = min(210, y - 152)
+            assert image_height >= 120, name
+            pdf.drawImage(str(image_dir / f"test-{i}.jpg"), 48, 132,
+                          width=W - 96, height=image_height, preserveAspectRatio=True)
+            para(image_note, 118, 8, 12, muted)
         pdf.showPage()
 pdf.save()
 
@@ -84,7 +92,9 @@ def section(i, test):
     name, specimen, purpose = map(escape, test[:3])
     details = test[3]
     items = "".join(f"<li>{escape(item)}</li>" for item in details)
-    return f'<section id="test-{i}"><p class="label">{i:02d} / {specimen}</p><h2>{name}</h2><p>{purpose}</p><ol>{items}</ol></section>'
+    return (f'<section id="test-{i}"><p class="label">{i:02d} / {specimen}</p><h2>{name}</h2><p>{purpose}</p>'
+            f'<figure><img src="images/test-{i}.jpg" alt="Illustration of a {name}" loading="lazy">'
+            f'<figcaption>{image_note}</figcaption></figure><ol>{items}</ol></section>')
 
 
 links = "".join(f'<li><a href="#test-{i}">{escape(test[0])}</a></li>' for i, test in enumerate(tests, 1))
@@ -105,6 +115,8 @@ a{{color:#174b79}}.intro{{padding-block:30px}}.actions{{display:flex;gap:12px;fl
 .button{{display:inline-block;background:#a91e31;color:white;padding:9px 15px;border-radius:5px;text-decoration:none;font-weight:700}}
 .secondary{{background:#e8eef4;color:#14273e}}nav ol{{columns:2;padding-left:22px}}nav li{{break-inside:avoid}}
 section{{padding:26px;border-top:1px solid #dce4eb}}section ol{{padding-left:22px}}section li{{margin-block:8px}}
+figure{{margin:18px 0 24px}}figure img{{display:block;width:min(100%,360px);height:240px;object-fit:contain;object-position:left center}}
+figcaption{{font-size:13px;color:#42566c;margin-top:6px}}
 .label{{font-weight:700;color:#963041}}footer{{padding:25px 0;margin-top:24px}}@media(max-width:580px){{nav ol{{columns:1}}h1{{font-size:28px}}.wrap{{padding-inline:16px}}section{{padding:18px}}}}
 </style></head><body>
 <header><div class="wrap"><img src="../catalogues/brand/hungta-logo.png" alt=""><a href="../">Hung Ta Instrument</a></div></header>
