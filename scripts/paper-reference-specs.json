@@ -1,0 +1,32 @@
+{
+  "edge-crush-tester": {
+    "model": "HT-8380 frame with HT-8380C column compression grip",
+    "source": "https://www.hungtathai.com/pdf/paper.pdf#page=15",
+    "rows": [["Frame capacity options", "50 or 100 kgf"], ["Compression plate", "100 x 100 mm"], ["Speed options", "12.7 +/- 3 mm/min fixed or 5-100 mm/min adjustable"], ["Grip dimensions (W x D x H)", "170 x 110 x 70 mm"], ["Grip mass", "Approx. 2 kg"], ["Power", "Single-phase 220 V, 50/60 Hz"]]
+  },
+  "ring-crush-tester": {
+    "model": "HT-8380 ring crush frame",
+    "source": "https://www.hungtathai.com/pdf/paper.pdf#page=14",
+    "rows": [["Capacity options", "50 or 100 kgf (approx. 490 or 981 N)"], ["Force readout", "HT-9635A force display"], ["Compression plate", "100 x 100 mm"], ["Speed options", "12.7 +/- 3 mm/min fixed or 5-100 mm/min adjustable"], ["Frame (W x D x H)", "480 x 480 x 1,030 mm"], ["Net mass", "80 kg"], ["Power", "Single-phase 220 V, 50/60 Hz"]]
+  },
+  "flat-crush-tester": {
+    "model": "HT-8380 frame with HT-8380D flat crush cutter",
+    "source": "https://www.hungtathai.com/pdf/paper.pdf#page=15",
+    "rows": [["Frame capacity options", "50 or 100 kgf"], ["Frame platen", "100 x 100 mm"], ["Speed options", "12.7 +/- 3 mm/min fixed or 5-100 mm/min adjustable"], ["Cutter diameters", "64 or 112.8 mm"], ["Power", "Single-phase 220 V, 50/60 Hz"]]
+  },
+  "cobb-water-absorption-tester": {
+    "model": "HT-8383 water absorption apparatus",
+    "source": "https://www.hungtathai.com/pdf/paper.pdf#page=17",
+    "rows": [["Ring internal diameter", "112.8 +/- 0.1 mm"], ["Ring height", "25 mm"], ["Ring wall thickness", "6 mm"], ["Specimen size", "130 x 130 mm"], ["Apparatus dimensions", "150 x 150 x 60 mm"], ["Net mass", "2 kg"], ["Water volume stated in source", "50-100 mL"]]
+  },
+  "puncture-resistance-tester": {
+    "model": "HT-8507 pendulum puncture tester",
+    "source": "https://www.hungtathai.com/pdf/paper.pdf#page=7",
+    "rows": [["Available energy scale maxima", "26.75, 53.5, 107, 214 or 428 kgf.cm"], ["Specimen size", "254 x 254 mm"], ["Puncture head", "Triangular pyramid"], ["Head radius and height", "1.5 mm radius; 25.4 mm height"], ["Equipment dimensions", "870 x 410 x 740 mm"], ["Net mass", "150 kg"]]
+  },
+  "paperboard-thickness-gauge": {
+    "model": "HT-8189, SM-112 variant",
+    "source": "https://www.hungta.com.tw/pdf/paper.pdf#page=17",
+    "rows": [["Measuring range", "10 mm"], ["Indication increment", "0.01 mm"], ["Testing surface diameter", "10 mm"], ["Throat depth", "20 mm"], ["Equipment dimensions", "102 x 90 x 15 mm"], ["Net mass", "160 g"]]
+  }
+}

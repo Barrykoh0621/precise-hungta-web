@@ -14,6 +14,7 @@ para, furniture = layout["para"], layout["furniture"]
 W, H = layout["WIDTH"], layout["HEIGHT"]
 tests = json.loads((root / "scripts/carton-tests.json").read_text())
 selection = json.loads((root / "scripts/paper-selection-notes.json").read_text())
+references = json.loads((root / "scripts/paper-reference-specs.json").read_text())
 equipment = {
     3: ("edge-crush-tester", "Maximum force|Working force range|Force accuracy|Force resolution|Platen dimensions|Specimen supports|Compression speed"),
     4: ("ring-crush-tester", "Maximum force|Working force range|Force accuracy|Force resolution|Platen dimensions|Ring holder and inserts|Compression speed"),
@@ -68,6 +69,22 @@ def build(i, slug, criteria):
     y = block(c, "Results and application", y, 13, True) - 8
     for index, detail in enumerate(details[5:], 6):
         y = block(c, f"{index:02d}. {detail}", y) - 8
+    reference = references[slug]
+    y = block(c, "Reference technical specifications", y - 12, 13, True) - 7
+    y = block(c, reference["model"], y, 10, True) - 4
+    y = block(c, "Published configuration for the named reference model; separate from the cover illustration.", y, 9) - 7
+    for j, (field, value) in enumerate(reference["rows"]):
+        p = para(value, 9)
+        _, height = p.wrap(W - 254, H)
+        row = max(23, height + 5)
+        if j % 2 == 0:
+            c.setFillColor(layout["PALE"])
+            c.rect(48, y - row, W - 96, row, stroke=0, fill=1)
+        block(c, field, y - 2, 9, True)
+        p.drawOn(c, 206, y - height - 2)
+        y -= row
+    block(c, "Source: Hung Ta published equipment catalogue", y - 8, 9)
+    c.linkURL(reference["source"], (48, y - 23, 255, y - 6))
     c.showPage()
     furniture(c, SimpleNamespace(page=3))
     y = block(c, "Equipment selection guide", H - 108, 18, True) - 9
