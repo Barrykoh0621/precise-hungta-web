@@ -91,12 +91,6 @@ const Products = ({ onOpenQuote, initialBrand }: ProductsProps) => {
           <AnimatedSection>
             <p className="text-accent text-xs font-bold uppercase tracking-[0.28em] mb-4">{initialBrand ? "Armstrong product range" : "Product catalogue"}</p>
             <h1 className="font-serif text-5xl md:text-6xl text-primary-foreground mb-5">{initialBrand ? "Armstrong Testing Equipment" : "Testing Machine Products"}</h1>
-            {!initialBrand && (
-              <a className="inline-flex items-center gap-2 mb-4 underline text-primary-foreground"
-                href="/carton-testing-equipment-malaysia/">
-                <FileText className="h-4 w-4" aria-hidden="true" /> Carton testing equipment catalogue
-              </a>
-            )}
             <p className="text-primary-foreground/68 max-w-2xl text-lg">{initialBrand ? "Explore the Armstrong-branded universal, compression testing and laboratory equipment range from Hung Ta Instrument." : "Browse Hung Ta and Armstrong testing machines and laboratory equipment by brand and application."}</p>
           </AnimatedSection>
         </div>
@@ -184,17 +178,22 @@ const Products = ({ onOpenQuote, initialBrand }: ProductsProps) => {
               <AnimatedSection key={product.id} delay={i * 0.03}>
                 <div className="bg-white border border-border rounded-lg overflow-hidden hover:shadow-navy hover:border-accent/40 transition-all duration-200 flex flex-col h-full group">
                   {/* Image */}
-                  <div className="aspect-square bg-white overflow-hidden flex items-center justify-center border-b border-border">
+                  <div className="relative aspect-square bg-white overflow-hidden flex items-center justify-center border-b border-border">
                     <img
                       src={getProductImage(product.image)}
                       alt={product.name}
                       className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-300"
                     />
+                    {product.image.startsWith("carton-testing-equipment-malaysia/images/") && (
+                      <div className="absolute bottom-2 left-2 bg-white px-2 py-1 text-xs">
+                        <span className="font-bold text-accent">ARMSTRONG</span> · AI-generated illustration
+                      </div>
+                    )}
                   </div>
                   {/* Info */}
                   <div className="p-4 flex flex-col flex-1">
                     <div className="flex items-center justify-between gap-2"><span className="text-[10px] font-bold text-accent uppercase tracking-[0.16em]">{product.categoryLabel}</span><span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full ${product.brand === "Armstrong" ? "bg-accent/10 text-accent" : "bg-primary/10 text-primary"}`}>{product.brand || "Hung Ta"}</span></div>
-                    <h3 className="font-black text-base mt-1 line-clamp-1">{product.model}</h3>
+                    <h3 className="font-black text-base mt-1">{product.model === "Equipment type" ? product.name : product.model}</h3>
                     <p className="text-xs text-muted-foreground mt-1 line-clamp-2 flex-1">{product.tagline}</p>
                     <div className="mt-4 space-y-2 border-t border-border pt-3">
                       {product.specs.slice(0, 2).map((spec) => (

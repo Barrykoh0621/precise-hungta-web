@@ -1623,6 +1623,25 @@ export const products: Product[] = [
   },
 ];
 
+const paperTestProducts = [
+  ["edge-crush-tester", "Edge Crush Tester (ECT)", 3, "Measures the resistance of corrugated board to compression along its edge.", "Corrugated board strips"],
+  ["ring-crush-tester", "Ring Crush Tester (RCT)", 4, "Measures the edgewise compression resistance of a paper strip formed into a ring.", "Linerboard and corrugating medium"],
+  ["flat-crush-tester", "Flat Crush Tester (FCT)", 5, "Measures the resistance of corrugated flutes to compression through the board face.", "Corrugated board specimens"],
+  ["cobb-water-absorption-tester", "Cobb Water Absorption Tester", 6, "Measures water uptake per unit area over a prescribed contact period.", "Paper and paperboard"],
+  ["puncture-resistance-tester", "Puncture Resistance Tester", 9, "Measures resistance to local penetration of paperboard or corrugated board.", "Paperboard and corrugated board"],
+  ["paperboard-thickness-gauge", "Paperboard Thickness Gauge", 10, "Measures caliper under a defined contact pressure and measuring geometry.", "Paperboard and corrugated board"],
+] as const;
+
+for (const [id, name, imageNumber, description, specimen] of paperTestProducts) {
+  products.push({
+    id, name, model: "Equipment type", category: "paper", categoryLabel: "Paper & Paperboard Testing",
+    image: `carton-testing-equipment-malaysia/images/test-${imageNumber}.jpg`,
+    tagline: description, description,
+    specs: [{ label: "Typical specimen", value: specimen }],
+    idealFor: ["Paper and packaging quality control"],
+  });
+}
+
 // Each product has its own customer-facing PDF catalogue.
 for (const product of products) {
   product.catalogueUrl = `catalogues/products/${product.id}.pdf`;

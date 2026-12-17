@@ -19,13 +19,18 @@ const ProductDetailModal = ({ product, open, onOpenChange, onEnquire, getImage }
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-2xl max-h-[85vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-xl font-bold">{product.model} - {product.name}</DialogTitle>
+          <DialogTitle className="text-xl font-bold">{product.model === "Equipment type" ? product.name : `${product.model} - ${product.name}`}</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-5 mt-2">
           {/* Image */}
-          <div className="bg-muted rounded-lg overflow-hidden max-h-56 flex items-center justify-center">
+          <div className="relative bg-muted rounded-lg overflow-hidden max-h-56 flex items-center justify-center">
             <img src={getImage(product.image)} alt={product.name} className="w-full h-full object-contain p-4" />
+            {product.image.startsWith("carton-testing-equipment-malaysia/images/") && (
+              <span className="absolute bottom-2 left-2 bg-background px-2 py-1 text-xs text-muted-foreground">
+                <span className="font-bold text-accent">ARMSTRONG</span> · AI-generated illustration
+              </span>
+            )}
           </div>
 
           {/* Tagline */}
