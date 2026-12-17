@@ -369,7 +369,7 @@ export const products: Product[] = [
     category: "utm",
     categoryLabel: "Universal Testing Machine",
     image: "product-images/armstrong/armstrong-wds-20.webp",
-    description: "The ARMSTRONG WDS-20 is a dual-column touchscreen tensile testing machine with a servo motor and TS7003L measurement and control system. Select the force range, specimen grips and test settings for your material and application. The controller supports tensile and compression test directions; compression testing requires the appropriate fixtures. Confirm the supplied capacity and accessories in the quotation.",
+    description: "The ARMSTRONG WDS-20 is a dual-column touchscreen tensile testing machine with a servo motor and TS7003L measurement and control system. Select the force range, specimen grips and test settings for your material and application. The controller supports tensile and compression test directions; compression testing requires the appropriate fixtures.",
     specs: [
       { label: "Capacity", value: "500 kgf (approximately 4.9 kN)" },
       { label: "Control", value: "TS7003L touchscreen measurement and control system" },
@@ -395,7 +395,7 @@ export const products: Product[] = [
     category: "paper",
     categoryLabel: "Paper & Packaging Testing",
     image: "product-images/armstrong/armstrong-zl-9001a.webp",
-    description: "The ARMSTRONG ZL-9001A is a computer-controlled carton compression testing machine for assessing the load-bearing ability of corrugated cartons and packaging containers. The supplied documentation specifies an 800 x 800 x 800 mm compression space, a 1000 kgf load cell and TM2101 control software. Discuss carton dimensions, expected force, compression or holding requirements and report needs before selecting the test configuration. Confirm the maximum permitted operating load and supplied accessories in the quotation.",
+    description: "The ARMSTRONG ZL-9001A is a computer-controlled carton compression testing machine for assessing the load-bearing ability of corrugated cartons and packaging containers. The supplied documentation specifies an 800 x 800 x 800 mm compression space, a 1000 kgf load cell and TM2101 control software. The load cell capacity is not the machine's permitted operating load.",
     specs: [
       { label: "Capacity", value: "1000 kgf load cell (approximately 9.81 kN); operating limit confirmed in quotation" },
       { label: "Compression space", value: "800 x 800 x 800 mm" },

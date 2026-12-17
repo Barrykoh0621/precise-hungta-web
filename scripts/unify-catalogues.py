@@ -114,8 +114,8 @@ def build(destination, story, title):
 
 
 def quote(product):
-    return [Spacer(1, 12), p("Configuration & quotation", "heading"),
-            p("Send the specimen material and dimensions, required force range, test method and factory location. Confirm the supplied machine, fixtures and accessories in the quotation."),
+    return [Spacer(1, 12), p("Application selection", "heading"),
+            p("Select fixtures and force range for the specimen dimensions, material and test method."),
             p("Specifications are reference values for configuration review. Contact Hung Ta Instrument for the current supplied configuration.", "small")]
 
 

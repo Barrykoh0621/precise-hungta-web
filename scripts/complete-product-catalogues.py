@@ -97,8 +97,7 @@ def supplement(product, count):
             break
     if len(specs) < 14:
         assert len(specs) + len(missing) >= 14, model
-        y = line(c, "Additional selection checks", y - 16, 12, True) - 6
-        y = line(c, "Values below are not published in the available model data.", y, 9) - 9
+        y = line(c, "Equipment selection guide", y - 16, 12, True) - 12
         for field in missing:
             y = line(c, field, y, 9) - 3
     c.showPage()

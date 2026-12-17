@@ -21,7 +21,7 @@ image_dir = public / slug / "images"
 image_note = "AI-generated illustration; not a photo of an actual supplied model."
 red = "#b51239"
 paper = "#edf2f5"
-selection_note = "Selection checklist, not a model datasheet. Numeric limits and fitted features require the selected model's documentation."
+selection_note = "Compare equipment using these application-specific selection criteria."
 specs = (
     ("Maximum compression force", "Working force range", "Force accuracy", "Force and travel resolution", "Platen dimensions", "Vertical test clearance", "Compression speed"),
     ("Maximum burst pressure", "Working pressure range", "Pressure accuracy", "Pressure resolution", "Clamping aperture", "Clamping pressure", "Pressure application rate"),
@@ -124,7 +124,7 @@ for i, (name, specimen, purpose, details) in enumerate(tests, 1):
         pdf.showPage()
     frame(3 * i + 1)
     y = para(f"<b>{escape(name)}</b>", 726, 22, 27, red)
-    y = para("<b>Technical specifications</b>", y - 15, 15, 20)
+    y = para("<b>Equipment selection guide</b>", y - 15, 15, 20)
     y = para(selection_note, y - 10, 10, 15, muted) - 15
     for j, field in enumerate(specs[i - 1] + common_specs):
         if j % 2 == 0:
@@ -133,8 +133,6 @@ for i, (name, specimen, purpose, details) in enumerate(tests, 1):
         pdf.setFillColor(colors.HexColor(navy))
         pdf.setFont("Helvetica-Bold", 10)
         pdf.drawString(57, y - 15, field)
-        pdf.setFont("Helvetica", 9)
-        pdf.drawString(W / 2 + 30, y - 15, "See selected model datasheet")
         y -= 23
     pdf.showPage()
 frame(32)
@@ -153,12 +151,11 @@ def section(i, test):
     name, specimen, purpose = map(escape, test[:3])
     details = test[3]
     items = "".join(f"<li>{escape(item)}</li>" for item in details)
-    rows = "".join(f'<tr><th scope="row">{field}</th><td>See selected model datasheet</td></tr>'
-                   for field in specs[i - 1] + common_specs)
+    rows = "".join(f"<li>{field}</li>" for field in specs[i - 1] + common_specs)
     return (f'<section id="test-{i}"><p class="label">{i:02d} / {specimen}</p><h2>{name}</h2><p>{purpose}</p>'
             f'<figure><div class="machine"><b>ARMSTRONG</b><img src="images/test-{i}.jpg" alt="Illustration of a {name}" loading="lazy"></div>'
             f'<figcaption>{image_note}</figcaption></figure><ol>{items}</ol>'
-            f'<h3>Technical specifications</h3><p>{selection_note}</p><table><tbody>{rows}</tbody></table>'
+            f'<h3>Equipment selection guide</h3><p>{selection_note}</p><ul class="criteria">{rows}</ul>'
             '<p><a href="#safety">Emergency and safety notice</a></p></section>')
 
 
@@ -184,8 +181,8 @@ section{{padding:26px;border-top:1px solid #dce4eb}}section ol{{padding-left:22p
 figure{{margin:18px 0 24px}}figure img{{display:block;width:min(100%,360px);height:240px;object-fit:contain;object-position:left center}}
 figcaption{{font-size:13px;color:#42566c;margin-top:6px}}
 .machine{{position:relative;width:min(100%,360px);background:white}}.machine b{{position:absolute;top:4px;left:6px;color:{red};font-size:12px}}
-table{{width:100%;border-collapse:collapse;border-top:2px solid {red};font-size:14px}}
-th,td{{padding:8px;text-align:left;overflow-wrap:anywhere}}tr:nth-child(odd),.notice{{background:{paper}}}
+.criteria{{list-style:none;padding:0;border-top:2px solid {red};font-size:14px}}
+.criteria li{{margin:0;padding:8px}}.criteria li:nth-child(odd),.notice{{background:{paper}}}
 .notice{{padding:12px 16px;margin-block:12px}}.notice strong{{color:{red}}}.notice p{{margin:4px 0 0}}
 .label{{font-weight:700;color:#963041}}footer{{padding:25px 0;margin-top:24px}}@media(max-width:580px){{nav ol{{columns:1}}h1{{font-size:28px}}.wrap{{padding-inline:16px}}section{{padding:18px}}}}
 </style></head><body>

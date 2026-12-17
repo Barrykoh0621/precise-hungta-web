@@ -99,7 +99,6 @@ def build(product, target):
     if product.get("standards"):
         story += [Spacer(1, 14), para("Standards listed for this model", 12, True),
                   Spacer(1, 5), para(" / ".join(product["standards"]), 9.5)]
-    story += [Spacer(1, 12), para("Confirm accessories, fixtures and supplied configuration in the quotation.", 9)]
     SimpleDocTemplate(str(target), pagesize=A4, leftMargin=40, rightMargin=40, topMargin=99,
                       bottomMargin=97, title=product["model"] + " Product Catalogue",
                       author="Hung Ta Instrument").build(story, onFirstPage=furniture, onLaterPages=furniture)
