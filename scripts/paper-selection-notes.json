@@ -1,0 +1,56 @@
+{
+  "edge-crush-tester": [
+    "Size the load cell for the strongest board grade in the test programme.",
+    "Include weak and strong grades within the calibrated working range.",
+    "Match force accuracy to the customer's reporting tolerance.",
+    "Use resolution appropriate for distinguishing adjacent board grades.",
+    "Platens must support the specimen without edge interference.",
+    "Match the cutter and supports to the selected edge preparation method.",
+    "Use the compression rate prescribed by the applicable method."
+  ],
+  "ring-crush-tester": [
+    "Size the compression system for the highest peak force expected from the paper grades tested.",
+    "Choose a calibrated range that covers both the weakest and strongest grades.",
+    "Match load accuracy to the acceptance criteria and calibration requirements.",
+    "Choose force resolution fine enough to distinguish meaningful changes between lots.",
+    "Parallel compression platens apply the load along the edge of the ring.",
+    "A circular holder supports the strip; the insert is matched to paper caliper.",
+    "Set the compression rate according to the selected test method."
+  ],
+  "flat-crush-tester": [
+    "Size the load cell for the strongest board specimen and test area.",
+    "Use a calibrated range that covers the expected peak loads.",
+    "Match force accuracy to the required acceptance tolerance.",
+    "Use resolution suited to the differences between board grades.",
+    "Parallel platens compress the specimen through the board face.",
+    "Use a cutter that produces the specimen area required by the method.",
+    "Use the rate prescribed for through-thickness compression."
+  ],
+  "cobb-water-absorption-tester": [
+    "The clamped ring defines the surface area exposed to water.",
+    "Use the prescribed water volume and exposure conditions for the method.",
+    "Select the balance for the expected change in specimen mass.",
+    "Use readability appropriate for the required result in grams per square metre.",
+    "The seal must prevent leakage at the ring edge.",
+    "Use the specified roller and blotting materials after exposure.",
+    "Record the contact interval with the result; do not compare unlike intervals."
+  ],
+  "puncture-resistance-tester": [
+    "Select a pendulum capacity appropriate for the strongest board.",
+    "Use an energy range that covers weak and strong specimens.",
+    "Match energy accuracy to the required acceptance tolerance.",
+    "Choose resolution suited to differences between board grades.",
+    "Match the puncture head geometry to the required method.",
+    "The fixture holds the board around the defined opening.",
+    "Check pendulum clearance and the usable energy range for the setup."
+  ],
+  "paperboard-thickness-gauge": [
+    "Choose a gauge that accommodates the thickest board in the programme.",
+    "Cover the full specimen range, including thin grades.",
+    "Match thickness accuracy to the allowable product tolerance.",
+    "Select resolution suitable for detecting caliper variation.",
+    "Foot dimensions define the contact area on the specimen.",
+    "Match contact pressure to the method and reach to the measurement location.",
+    "Apply the prescribed dwell before recording thickness."
+  ]
+}

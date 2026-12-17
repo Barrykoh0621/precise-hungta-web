@@ -13,6 +13,7 @@ layout = run_path(str(root / "scripts/expand-short-catalogues.py"))
 para, furniture = layout["para"], layout["furniture"]
 W, H = layout["WIDTH"], layout["HEIGHT"]
 tests = json.loads((root / "scripts/carton-tests.json").read_text())
+selection = json.loads((root / "scripts/paper-selection-notes.json").read_text())
 equipment = {
     3: ("edge-crush-tester", "Maximum force|Working force range|Force accuracy|Force resolution|Platen dimensions|Specimen supports|Compression speed"),
     4: ("ring-crush-tester", "Maximum force|Working force range|Force accuracy|Force resolution|Platen dimensions|Ring holder and inserts|Compression speed"),
@@ -67,17 +68,38 @@ def build(i, slug, criteria):
     y = block(c, "Results and application", y, 13, True) - 8
     for index, detail in enumerate(details[5:], 6):
         y = block(c, f"{index:02d}. {detail}", y) - 8
-    y = block(c, "Equipment selection guide", y - 12, 13, True) - 10
-    fields = (criteria + "|" + common).split("|")
-    assert len(fields) == 14
-    for j, field in enumerate(fields):
-        if j % 2 == 0:
-            c.setFillColor(layout["PALE"])
-            c.rect(48, y - 17, W - 96, 17, stroke=0, fill=1)
-        block(c, field, y - 2, 9, True)
-        y -= 17
     c.showPage()
     furniture(c, SimpleNamespace(page=3))
+    y = block(c, "Equipment selection guide", H - 108, 18, True) - 9
+    y = block(c, "Application requirements, not ratings of a specific machine.", y, 9) - 12
+    fields = (criteria + "|" + common).split("|")
+    notes = selection[slug] + [
+        ("ISO 12192:2011 is a ring crush method for paper and board from 100 to 580 micrometres."
+         if slug == "ring-crush-tester" else "Use the procedure specified by the customer or laboratory."),
+        "Allow room for specimen handling, access and routine checks.",
+        "Check the bench or floor rating for the instrument and accessories.",
+        "Match the site's available supplies to the selected instrument.",
+        "Follow the conditioning and test temperature in the applicable method.",
+        "Control and record humidity when comparing paper and board results.",
+        "Select appropriate guarding or handling controls for the test setup.",
+    ]
+    assert len(fields) == len(notes) == 14
+    for j, (field, note) in enumerate(zip(fields, notes)):
+        p = para(note, 9)
+        _, height = p.wrap(W - 246, H)
+        h = max(25, height + 8)
+        if j % 2 == 0:
+            c.setFillColor(layout["PALE"])
+            c.rect(48, y - h, W - 96, h, stroke=0, fill=1)
+        block(c, field, y - 2, 9, True)
+        p.drawOn(c, 198, y - height - 2)
+        y -= h
+    if slug == "ring-crush-tester":
+        label = "Test method reference: ISO 12192:2011"
+        block(c, label, y - 10, 9)
+        c.linkURL("https://www.iso.org/standard/51263.html", (48, y - 27, 225, y - 9))
+    c.showPage()
+    furniture(c, SimpleNamespace(page=4))
     y = block(c, "Emergency and Safety Notice", H - 108, 21, True) - 18
     for heading, note in safety:
         y = block(c, heading, y, 11, True) - 4
