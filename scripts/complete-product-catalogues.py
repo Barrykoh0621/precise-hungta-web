@@ -44,7 +44,7 @@ def line(c, text, y, size=10, bold=False, x=48, width=None):
     return y - height
 
 
-def supplement(product, count):
+def supplement(product, count, include_standards=False):
     data = BytesIO()
     c = Canvas(data, pagesize=layout["A4"])
     model = product["model"]
@@ -70,6 +70,9 @@ def supplement(product, count):
         label = "Source: " + reference["label"]
         bottom = line(c, label, y - 12, 9)
         c.linkURL(reference["url"], (48, bottom, W - 48, y - 12))
+        y = bottom
+    if include_standards and product.get("standards"):
+        line(c, "Standards listed for this model: " + " / ".join(product["standards"]), y - 14, 9)
     c.showPage()
     y = page(c, model, "Emergency and Safety Notice", count + 2)
     for heading, note in (
