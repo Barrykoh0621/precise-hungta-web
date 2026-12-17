@@ -2,7 +2,7 @@
   "edge-crush-tester": {
     "model": "HT-8380 frame with HT-8380C column compression grip",
     "source": "https://www.hungtathai.com/pdf/paper.pdf#page=15",
-    "rows": [["Frame capacity options", "50 or 100 kgf"], ["Compression plate", "100 x 100 mm"], ["Speed options", "12.7 +/- 3 mm/min fixed or 5-100 mm/min adjustable"], ["Grip dimensions (W x D x H)", "170 x 110 x 70 mm"], ["Grip mass", "Approx. 2 kg"], ["Power", "Single-phase 220 V, 50/60 Hz"]]
+    "rows": [["Frame capacity options", "50 or 100 kgf (approx. 490 or 981 N)"], ["Compression plate", "100 x 100 mm"], ["Speed options", "12.7 +/- 3 mm/min fixed or 5-100 mm/min adjustable"], ["Frame dimensions (W x D x H)", "480 x 480 x 1,030 mm"], ["Frame mass", "80 kg"], ["Grip dimensions (W x D x H)", "170 x 110 x 70 mm"], ["Grip mass", "Approx. 2 kg"], ["Power", "Single-phase 220 V, 50/60 Hz"]]
   },
   "ring-crush-tester": {
     "model": "HT-8380 ring crush frame",
@@ -12,7 +12,7 @@
   "flat-crush-tester": {
     "model": "HT-8380 frame with HT-8380D flat crush cutter",
     "source": "https://www.hungtathai.com/pdf/paper.pdf#page=15",
-    "rows": [["Frame capacity options", "50 or 100 kgf"], ["Frame platen", "100 x 100 mm"], ["Speed options", "12.7 +/- 3 mm/min fixed or 5-100 mm/min adjustable"], ["Cutter diameters", "64 or 112.8 mm"], ["Power", "Single-phase 220 V, 50/60 Hz"]]
+    "rows": [["Frame capacity options", "50 or 100 kgf (approx. 490 or 981 N)"], ["Frame platen", "100 x 100 mm"], ["Speed options", "12.7 +/- 3 mm/min fixed or 5-100 mm/min adjustable"], ["Frame dimensions (W x D x H)", "480 x 480 x 1,030 mm"], ["Frame mass", "80 kg"], ["Cutter diameters", "64 or 112.8 mm"], ["Power", "Single-phase 220 V, 50/60 Hz"]]
   },
   "cobb-water-absorption-tester": {
     "model": "HT-8383 water absorption apparatus",
