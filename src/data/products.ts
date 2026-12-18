@@ -1634,7 +1634,7 @@ const paperTestProducts = [
 
 for (const [id, name, imageNumber, description, specimen] of paperTestProducts) {
   products.push({
-    id, name, model: "Equipment type", category: "paper", categoryLabel: "Paper & Paperboard Testing",
+    id, name: `ARMSTRONG ${name}`, brand: "Armstrong", model: "Equipment type", category: "paper", categoryLabel: "Paper & Paperboard Testing",
     image: `carton-testing-equipment-malaysia/images/test-${imageNumber}.jpg`,
     tagline: description, description,
     specs: [{ label: "Typical specimen", value: specimen }],

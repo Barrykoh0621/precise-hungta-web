@@ -40,12 +40,19 @@ def block(c, text, y, size=10, bold=False):
     return y - height
 
 
+def branded_furniture(c, page):
+    furniture(c, SimpleNamespace(page=page))
+    c.setFont(layout["BOLD"], 13)
+    c.setFillColor(layout["RED"])
+    c.drawRightString(W - 40, H - 48, "ARMSTRONG")
+
+
 def build(i, slug):
     title, specimen, purpose, details = tests[i - 1]
     c = Canvas(str(public / "catalogues/products" / (slug + ".pdf")), pagesize=layout["A4"])
     c.setTitle(f"{title} | Hung Ta Instrument")
     c.setAuthor("Hung Ta Instrument")
-    furniture(c, SimpleNamespace(page=1))
+    branded_furniture(c, 1)
     y = block(c, title, H - 106, 23, True) - 12
     y = block(c, f"Typical specimen: {specimen}", y, 11, True) - 8
     y = block(c, purpose, y, 11) - 15
@@ -62,7 +69,7 @@ def build(i, slug):
     for index, detail in enumerate(details[:5], 1):
         y = block(c, f"{index:02d}. {detail}", y) - 9
     c.showPage()
-    furniture(c, SimpleNamespace(page=2))
+    branded_furniture(c, 2)
     y = block(c, title, H - 108, 18, True) - 13
     reference = references[slug]
     y = block(c, "Reference technical specifications", y, 13, True) - 7
@@ -88,7 +95,7 @@ def build(i, slug):
     for index, detail in enumerate(details[5:], 6):
         y = block(c, f"{index:02d}. {detail}", y) - 8
     c.showPage()
-    furniture(c, SimpleNamespace(page=3))
+    branded_furniture(c, 3)
     y = block(c, "Emergency and Safety Notice", H - 108, 21, True) - 18
     for heading, note in safety:
         y = block(c, heading, y, 11, True) - 4
